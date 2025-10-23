@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Up - CardFinder</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/site.css" rel="stylesheet">
+  <style>
+    body { background: linear-gradient(135deg,#eef2ff 0%, #f8fafc 100%); min-height:100vh; display:flex; flex-direction:column; }
+    .site-nav { background: #fff; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .card-signup { max-width: 900px; border: none; border-radius: 1rem; overflow: hidden; }
+    .bg-image { background-image: linear-gradient(45deg, #6f42c1, #0d6efd); color: #fff; }
+    footer { margin-top: auto; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/main">CardFinder</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse" aria-controls="navCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navCollapse">
+        <ul class="navbar-nav ms-auto">
+          <!-- Links removed on signup page -->
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container min-vh-100 d-flex align-items-center justify-content-center">
+    <div class="card shadow card-signup">
+      <div class="row g-0">
+        <div class="col-md-5 bg-image d-flex flex-column justify-content-center p-4">
+          <div class="px-4">
+            <h2 class="fw-bold">Welcome!</h2>
+            <p class="mb-0">Create your account to get started with CardFinder. Fast, secure and easy.</p>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <div class="card-body p-4 p-md-5">
+            <h3 class="card-title mb-3">Create an account</h3>
+            <p class="text-muted small">Enter your details to register. Password must be at least 6 characters.</p>
+
+            <form id="signupForm" action="/signup" method="post" novalidate>
+              <div class="mb-3 form-floating">
+                <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                <label for="email">Email address</label>
+                <div class="invalid-feedback">Please provide a valid email.</div>
+              </div>
+
+              <div class="mb-3 form-floating">
+                <input type="password" class="form-control" id="password" name="password" placeholder="Password" required minlength="6">
+                <label for="password">Password</label>
+                <div class="invalid-feedback">Please enter a password (minimum 6 characters).</div>
+              </div>
+
+              <div class="mb-3 form-floating">
+                <input type="password" class="form-control" id="confirmpassword" name="confirmPassword" placeholder="Confirm Password" required minlength="6">
+                <label for="confirmpassword">Confirm Password</label>
+                <div class="invalid-feedback" id="confirmFeedback">Passwords must match.</div>
+              </div>
+
+              <div class="d-grid">
+                <button class="btn btn-primary btn-lg" type="submit">Register</button>
+              </div>
+
+              <p class="text-center text-muted small mt-3 mb-0">By registering you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-3 bg-white border-top">
+    <div class="container text-center small text-muted">© CardFinder</div>
+  </footer>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Enhanced client-side validation using Constraint Validation API + password match
+    (function(){
+      var form = document.getElementById('signupForm');
+      var pwd = document.getElementById('password');
+      var cpwd = document.getElementById('confirmpassword');
+      var confirmFeedback = document.getElementById('confirmFeedback');
+
+      function checkPasswordMatch() {
+        if (!cpwd.value) {
+          cpwd.classList.remove('is-invalid');
+          return true;
+        }
+        if (pwd.value !== cpwd.value) {
+          cpwd.classList.add('is-invalid');
+          return false;
+        } else {
+          cpwd.classList.remove('is-invalid');
+          cpwd.classList.add('is-valid');
+          return true;
+        }
+      }
+
+      pwd.addEventListener('input', function(){
+        // re-validate confirm when password changes
+        checkPasswordMatch();
+      });
+
+      cpwd.addEventListener('input', function(){
+        checkPasswordMatch();
+      });
+
+      form.addEventListener('submit', function(e){
+        // Clear previous validation states
+        form.classList.remove('was-validated');
+
+        var valid = form.checkValidity();
+        var match = checkPasswordMatch();
+
+        if (!valid || !match) {
+          e.preventDefault();
+          e.stopPropagation();
+          form.classList.add('was-validated');
+          if (!match) {
+            cpwd.classList.add('is-invalid');
+            confirmFeedback.textContent = 'Passwords do not match.';
+          }
+        }
+        // If valid, allow submit to server (/signup)
+      }, false);
+    })();
+  </script>
+</body>
+</html>
